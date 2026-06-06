@@ -1,0 +1,90 @@
+[
+    {
+        "id": "lockheed-martin",
+        "name": "Lockheed Martin",
+        "country": "USA",
+        "hq": "Bethesda, Maryland",
+        "revenue": "$67.6 Billion",
+        "capabilities": "Stealth aircraft engineering, tactical missiles, space telemetry launch arrays, active radar systems.",
+        "products": ["F-35 Lightning II", "F-22 Raptor", "Patriot PAC-3 Missile System", "MGM-140 ATACMS"],
+        "countriesServed": ["USA", "GBR", "JPN", "KOR", "ISR", "AUS", "ITA", "DEU", "POL"],
+        "associatedAssets": ["f35", "f22", "patriot"]
+    },
+    {
+        "id": "rtx-corporation",
+        "name": "RTX Corporation (Raytheon)",
+        "country": "USA",
+        "hq": "Arlington, Virginia",
+        "revenue": "$68.9 Billion",
+        "capabilities": "Phased-array AESA radar sensors, guidance seekers, micro-electronics interceptors, hypersonic scramjets.",
+        "products": ["Patriot SAM Radar", "Tomahawk Cruise Missile", "AIM-120 AMRAAM", "Excalibur Artillery"],
+        "countriesServed": ["USA", "GBR", "IND", "JPN", "KOR", "SAU", "ISR", "AUS", "TWN"],
+        "associatedAssets": ["patriot", "tomahawk"]
+    },
+    {
+        "id": "northrop-grumman",
+        "name": "Northrop Grumman",
+        "country": "USA",
+        "hq": "Falls Church, Virginia",
+        "revenue": "$39.3 Billion",
+        "capabilities": "Heavy strategic stealth bombers, unmanned aerial gliders, electronic warfare arrays, satellite structures.",
+        "products": ["B-2 Spirit", "B-21 Raider", "RQ-4 Global Hawk", "MQ-4C Triton"],
+        "countriesServed": ["USA", "AUS", "JPN", "KOR", "GBR"],
+        "associatedAssets": ["b2", "globalhawk"]
+    },
+    {
+        "id": "dassault-aviation",
+        "name": "Dassault Aviation",
+        "country": "France",
+        "hq": "Paris, France",
+        "revenue": "$7.2 Billion",
+        "capabilities": "Omnirole fighter engineering, advanced flight-by-wire controls, digital stealth modelling.",
+        "products": ["Rafale Fighter Jet", "Mirage 2000", "nEUROn UAV Concept"],
+        "countriesServed": ["France", "India", "Egypt", "Qatar", "Croatia", "UAE", "Indonesia", "Greece"],
+        "associatedAssets": ["rafale"]
+    },
+    {
+        "id": "bae-systems",
+        "name": "BAE Systems",
+        "country": "UK",
+        "hq": "London, UK",
+        "revenue": "$26.8 Billion",
+        "capabilities": "Heavy main battle tanks, nuclear submarine hulls, naval vertical missile systems, digital camouflage.",
+        "products": ["Challenger 3 MBT", "Astute-class Submarine", "Eurofighter Typhoon (Partner)", "Type 45 Destroyer"],
+        "countriesServed": ["GBR", "USA", "AUS", "SAU", "IND", "SWE", "CAN"],
+        "associatedAssets": ["challenger3", "astute", "type45"]
+    },
+    {
+        "id": "drdo",
+        "name": "DRDO & HAL",
+        "country": "India",
+        "hq": "New Delhi / Bengaluru",
+        "revenue": "$3.5 Billion (HAL)",
+        "capabilities": "Supersonic ramjet cruising, light combat delta wings, indigenous radar nodes, ballistic interceptors.",
+        "products": ["Tejas LCA Fighter", "BrahMos Cruise Missile", "Arjun Mk1A MBT", "Prithvi Interceptor"],
+        "countriesServed": ["India", "Philippines", "Armenia"],
+        "associatedAssets": ["tejas", "brahmos", "arjun"]
+    },
+    {
+        "id": "naval-group",
+        "name": "Naval Group",
+        "country": "France",
+        "hq": "Paris, France",
+        "revenue": "$4.5 Billion",
+        "capabilities": "Conventional and nuclear fleet architectures, air-independent propulsion (AIP) submarines, heavy frigate frames.",
+        "products": ["Scorpene-class Submarine", "Barracuda SSN", "FREMM Frigate (Partner)"],
+        "countriesServed": ["France", "India", "Brazil", "Malaysia", "Chile", "Greece"],
+        "associatedAssets": ["scorpene", "fremm"]
+    },
+    {
+        "id": "almaz-antey",
+        "name": "Almaz-Antey",
+        "country": "Russia",
+        "hq": "Moscow, Russia",
+        "revenue": "$9.8 Billion",
+        "capabilities": "Ultra-long range anti-aircraft radars, active missile guidance grids, mobile launching rigs.",
+        "products": ["S-400 Triumf", "S-300 PMU-2", "S-500 Prometey", "Buk-M3 System"],
+        "countriesServed": ["Russia", "China", "India", "Turkey", "Algeria", "Iran", "Syria"],
+        "associatedAssets": ["s400", "s300"]
+    }
+]

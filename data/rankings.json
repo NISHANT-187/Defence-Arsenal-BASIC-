@@ -1,0 +1,11 @@
+{
+    "metrics": ["firepower", "budget", "personnel", "airpower", "navalpower", "strategic", "nuclear", "industrial"],
+    "firepower": ["USA", "RUS", "CHN", "IND", "KOR", "GBR", "JPN", "TUR", "PAK", "ITA", "FRA", "BRA", "IDN", "ISR", "SAU", "ESP", "DEU", "EGY", "AUS", "UKR"],
+    "budget": ["USA", "CHN", "RUS", "IND", "SAU", "GBR", "DEU", "FRA", "JPN", "KOR", "ITA", "AUS", "CAN", "TUR", "BRA", "ESP", "ISR", "NLD", "POL", "SWE"],
+    "personnel": ["CHN", "IND", "USA", "PRK", "RUS", "KOR", "PAK", "EGY", "TUR", "IRN", "VNM", "BRA", "IDN", "SAU", "ISR", "FRA", "DEU", "GBR", "ITA", "JPN"],
+    "airpower": ["USA", "RUS", "CHN", "IND", "KOR", "JPN", "FRA", "TUR", "EGY", "PAK", "SAU", "GBR", "ITA", "BRA", "ISR", "DEU", "AUS", "ESP", "KAZ", "UKR"],
+    "navalpower": ["CHN", "RUS", "PRK", "USA", "SWE", "IDN", "IND", "FIN", "GRC", "JPN", "TUR", "KOR", "GBR", "FRA", "ITA", "BRA", "EGY", "ESP", "AUS", "CAN"],
+    "nuclear": ["RUS", "USA", "CHN", "FRA", "GBR", "PAK", "IND", "ISR", "PRK"],
+    "strategic": ["RUS", "USA", "CHN", "IND", "FRA", "PRK", "IRN", "ISR", "PAK", "GBR"],
+    "industrial": ["CHN", "USA", "DEU", "JPN", "IND", "KOR", "FRA", "GBR", "ITA", "BRA", "RUS", "TUR", "ESP", "CAN", "AUS", "SAU", "SWE", "NLD", "IDN", "ISR"]
+}

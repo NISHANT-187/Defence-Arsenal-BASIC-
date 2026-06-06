@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEFENCE ARSENAL — Global Military Intelligence Platform</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Tactical Custom Cursor -->
+    <div id="tactical-cursor"></div>
+    <div id="tactical-cursor-dot"></div>
+
+    <!-- HUD Scanning Overlays -->
+    <div class="hud-scanlines"></div>
+    <div class="hud-grid-overlay"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- HUD Boot Sequence Diagnostic Overlay -->
+    <div id="boot-overlay">
+        <div class="boot-terminal">
+            <div class="boot-line text-cyan">>>> INITIATING SYSTEM BOOT PROTOCOL...</div>
+            <div class="boot-line">>>> CONNECTING TO LOCAL DATA REGISTRY... [OK]</div>
+            <div class="boot-line">>>> PARSING 195 ADMINISTRATIVE GEO-POLYGONS... [OK]</div>
+            <div class="boot-line">>>> LOADING MILITARY ARSENAL INVENTORY DATABASES... [OK]</div>
+            <div class="boot-line">>>> LOADING STRATEGIC BASES & INSTALLATIONS COORDINATES... [OK]</div>
+            <div class="boot-line text-green">>>> VERIFYING DATA SOURCES: SIPRI, CSIS, & SURVEY OF INDIA... [OK]</div>
+            <div class="boot-line">>>> INITIALIZING PLATFORM USER INTERFACE... [OK]</div>
+            <div class="boot-progress-bar-container">
+                <div class="boot-progress-bar"></div>
+            </div>
+            <div class="boot-percentage">0%</div>
+        </div>
+        <div class="radar-scan-circle"></div>
+    </div>
+
+    <!-- Main Dashboard Application Wrapper -->
+    <div id="dashboard-wrapper" class="hidden">
+        <!-- TOP NAVBAR: Branding, Global Search, 2D/3D Switches -->
+        <header id="top-navbar">
+            <div class="nav-brand">
+                <i class="fa-solid fa-shield-halved text-cyan animate-pulse"></i>
+                <div class="brand-titles">
+                    <span class="brand-text">DEFENCE <span class="text-cyan">ARSENAL</span></span>
+                    <span class="brand-tagline">Mapping the World's Military Power</span>
+                </div>
+            </div>
+
+            <!-- Unified Autocomplete Global Search Bar -->
+            <div class="search-command-center">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search Countries, Assets, Manufacturers (e.g. India, F-35, Dassault)..." autocomplete="off">
+                </div>
+                <!-- Autocomplete Dropdown suggestions list -->
+                <div id="search-suggestions" class="hidden">
+                    <div class="suggestions-group" id="sug-countries">
+                        <div class="group-header"><i class="fa-solid fa-flag"></i> Countries</div>
+                        <div class="group-items"></div>
+                    </div>
+                    <div class="suggestions-group" id="sug-assets">
+                        <div class="group-header"><i class="fa-solid fa-jet-fighter"></i> Military Assets</div>
+                        <div class="group-items"></div>
+                    </div>
+                    <div class="suggestions-group" id="sug-manufacturers">
+                        <div class="group-header"><i class="fa-solid fa-industry"></i> Manufacturers</div>
+                        <div class="group-items"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Telemetry & Control Toggles -->
+            <div class="system-telemetry">
+                <button id="cursor-toggle-btn" class="telemetry-btn active" title="Toggle Tactical Custom Cursor">
+                    <i class="fa-solid fa-arrow-pointer"></i> CURSOR: INTERACTIVE
+                </button>
+                <button id="sound-toggle-btn" class="telemetry-btn" title="Toggle Tactical Audio Feedback">
+                    <i class="fa-solid fa-volume-xmark"></i> MUTE
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN PLATFORM LAYOUT -->
+        <div id="main-layout">
+            <!-- SIDE DOCKED NAVIGATION BAR (Professional Multi-level Structure) -->
+            <aside id="sidebar-nav">
+                <div class="nav-section-title">PLATFORM DIRECTORY</div>
+                <nav class="nav-menu">
+                    <a href="#dashboard" class="nav-link active" data-route="dashboard">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <span>GLOBAL MAP</span>
+                    </a>
+                    <a href="#countries" class="nav-link" data-route="countries">
+                        <i class="fa-solid fa-flag"></i>
+                        <span>COUNTRIES</span>
+                    </a>
+                    <a href="#assets" class="nav-link" data-route="assets">
+                        <i class="fa-solid fa-jet-fighter"></i>
+                        <span>MILITARY ARSENAL</span>
+                    </a>
+                    <a href="#manufacturers" class="nav-link" data-route="manufacturers">
+                        <i class="fa-solid fa-industry"></i>
+                        <span>DEFENSE INDUSTRIES</span>
+                    </a>
+                    <a href="#rankings" class="nav-link" data-route="rankings">
+                        <i class="fa-solid fa-ranking-star"></i>
+                        <span>LEADERBOARDS</span>
+                    </a>
+                    <a href="#comparisons" class="nav-link" data-route="comparisons">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>COMPARISON CENTER</span>
+                    </a>
+                    <a href="#installations" class="nav-link" data-route="installations">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <span>INSTALLATIONS</span>
+                    </a>
+                    <a href="#about" class="nav-link" data-route="about">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>ABOUT</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- CENTRAL SUB-VIEWS VIEWPORT DOCK -->
+            <main id="content-container">
+                
+                <!-- 1. DASHBOARD VIEW: The Situation Room Map View -->
+                <section id="view-dashboard" class="dashboard-view active">
+                    <div class="situation-room-grid">
+                        
+                        <!-- Left Panel: Map Configuration, Layers, Filters -->
+                        <div class="glass-panel command-panel">
+                            <div class="panel-header">
+                                <i class="fa-solid fa-sliders text-cyan"></i> MAP SETTINGS
+                            </div>
+                            <div class="panel-body font-mono">
+                                <h4 class="text-cyan small mb-2"><i class="fa-solid fa-shield-halved"></i> CAPABILITY FILTERS</h4>
+                                <div class="layer-toggles-container">
+                                    <div class="toggle-control">
+                                        <label class="switch-container">
+                                            <input type="checkbox" id="filter-nuke">
+                                            <span class="slider"></span>
+                                        </label>
+                                        <span class="toggle-name"><i class="fa-solid fa-radiation text-red"></i> Nuclear States</span>
+                                    </div>
+                                    <div class="toggle-control">
+                                        <label class="switch-container">
+                                            <input type="checkbox" id="filter-carrier">
+                                            <span class="slider"></span>
+                                        </label>
+                                        <span class="toggle-name"><i class="fa-solid fa-ship text-green"></i> Aircraft Carriers</span>
+                                    </div>
+                                    <div class="toggle-control">
+                                        <label class="switch-container">
+                                            <input type="checkbox" id="filter-fifthgen">
+                                            <span class="slider"></span>
+                                        </label>
+                                        <span class="toggle-name"><i class="fa-solid fa-plane-up text-cyan"></i> 5th-Gen Jet Fleets</span>
+                                    </div>
+                                    <div class="toggle-control">
+                                        <label class="switch-container">
+                                            <input type="checkbox" id="filter-ssbn">
+                                            <span class="slider"></span>
+                                        </label>
+                                        <span class="toggle-name"><i class="fa-solid fa-anchor text-orange"></i> SSBN Operators</span>
+                                    </div>
+                                    <div class="toggle-control">
+                                        <label class="switch-container">
+                                            <input type="checkbox" id="filter-hypersonic">
+                                            <span class="slider"></span>
+                                        </label>
+                                        <span class="toggle-name"><i class="fa-solid fa-bolt text-red pulse"></i> Hypersonic Missiles</span>
+                                    </div>
+                                </div>
+
+                                <div class="separator"></div>
+
+                                <h4 class="text-cyan small mb-2"><i class="fa-solid fa-circle-nodes"></i> MILITARY ALLIANCES</h4>
+                                <div class="alliance-selector-grid">
+                                    <button class="alliance-toggle-btn" data-alliance="nato">NATO</button>
+                                    <button class="alliance-toggle-btn" data-alliance="brics">BRICS</button>
+                                    <button class="alliance-toggle-btn" data-alliance="csto">CSTO</button>
+                                    <button class="alliance-toggle-btn" data-alliance="quad">QUAD</button>
+                                    <button class="alliance-toggle-btn" data-alliance="aukus">AUKUS</button>
+                                    <button class="alliance-toggle-btn" data-alliance="asean">ASEAN</button>
+                                </div>
+
+                                <div class="separator"></div>
+
+                                <h4 class="text-cyan small mb-2"><i class="fa-solid fa-map-location-dot"></i> BOUNDARY VIEW</h4>
+                                <select id="boundary-view-select" class="hud-select-control mb-3" style="width: 100%; box-sizing: border-box;">
+                                    <option value="international">International / Neutral</option>
+                                    <option value="india">India Official View</option>
+                                </select>
+
+                                <div class="separator"></div>
+
+                                <h4 class="text-cyan small mb-2"><i class="fa-solid fa-circle-info"></i> MAP LEGEND</h4>
+                                <div class="map-legend font-mono mb-3" style="font-size: 9px; line-height: 1.5; color: rgba(255, 255, 255, 0.6); padding-left: 5px;">
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                        <span style="display: inline-block; width: 25px; height: 0.8px; background: rgba(255, 255, 255, 0.3);"></span>
+                                        <span>Solid Border: Recognized Boundary</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                        <span style="display: inline-block; width: 25px; height: 0.8px; border-top: 1px dashed rgba(255, 150, 0, 0.6);"></span>
+                                        <span>Dashed Border: Disputed Boundary</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                        <span style="display: inline-block; width: 25px; height: 10px; background: rgba(255, 150, 0, 0.08); border: 0.5px dashed rgba(255, 150, 0, 0.4);"></span>
+                                        <span>Shaded Region: Claimed Territory</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                        <span style="display: inline-block; width: 25px; height: 10px; background: rgba(0, 217, 255, 0.1); border: 1px solid rgba(0, 217, 255, 0.8);"></span>
+                                        <span>Highlighted Region: Selected Country</span>
+                                    </div>
+                                </div>
+
+                                <div class="separator"></div>
+
+                                <div class="hud-static-metrics">
+                                    <div class="metric-row"><span>SYSTEM TIME:</span><span class="text-cyan" id="tele-time">--:--:-- UTC</span></div>
+                                    <div class="metric-row"><span>COUNTRIES DATABASED:</span><span class="text-cyan">195</span></div>
+                                    <div class="metric-row"><span>STRATEGIC BASES:</span><span class="text-cyan">26</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Center Panel: The Dual 2D Canvas / 3D Globe viewport container -->
+                        <div class="map-viewport-container">
+                            <div class="hud-corner top-left"></div>
+                            <div class="hud-corner top-right"></div>
+                            <div class="hud-corner bottom-left"></div>
+                            <div class="hud-corner bottom-right"></div>
+
+                            <div class="map-telemetry-hud-overlay">
+                                <div class="coord-label">LAT: <span id="globe-lat">0.00</span> / LON: <span id="globe-lon">0.00</span></div>
+                                <div class="compass-marker"><i class="fa-solid fa-compass animate-spin-slow"></i> TACTICAL OVERLAY</div>
+                            </div>
+
+                            <!-- Target info details popover card -->
+                            <div id="globe-popup" class="hidden">
+                                <div class="popup-title">MAP INFO OVERLAY</div>
+                                <div class="popup-divider"></div>
+                                <div class="popup-body">
+                                    <div>Classification: <span class="text-cyan font-mono" id="popup-type">-</span></div>
+                                    <div>Sector: <span class="text-green font-mono" id="popup-coords">-</span></div>
+                                    <div>Identifier: <span class="text-orange font-mono" id="popup-sector">-</span></div>
+                                    <div>Details: <span class="text-red font-mono" id="popup-intel">-</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 2D HTML5 Canvas Map Viewport -->
+                            <div id="canvas2d-map"></div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 2. COUNTRIES CATALOG VIEW -->
+                <section id="view-countries" class="dashboard-view">
+                    <div class="view-header">
+                        <h2><i class="fa-solid fa-flag text-cyan"></i> GLOBAL COUNTRIES DIRECTORY</h2>
+                        <p class="text-muted">Standing armies, budgets, inventories, base listings, and capability index breakdowns for all 195 UN-Recognized states.</p>
+                    </div>
+
+                    <div class="countries-catalog-layout">
+                        <!-- Left Filter panel -->
+                        <div class="filter-controls-box glass-panel p-3">
+                            <div class="search-box mb-3">
+                                <input type="text" id="countries-list-search" class="hud-select-control" placeholder="Search countries names...">
+                            </div>
+                            <div class="quick-selectors">
+                                <button class="btn btn-secondary btn-sm w-full mb-2" id="filter-btn-nuke">Only Nuclear Powers</button>
+                                <button class="btn btn-secondary btn-sm w-full mb-2" id="filter-btn-carrier">Carrier Operators</button>
+                            </div>
+                        </div>
+
+                        <!-- Right List grid -->
+                        <div class="countries-list-grid" id="countries-list-container">
+                            <!-- Populated programmatically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. COUNTRY PROFILE VIEW -->
+                <section id="view-country-profile" class="dashboard-view">
+                    <!-- Dynamic Profile container -->
+                    <div id="country-profile-root">
+                        <!-- Loaded dynamically via js/app.js -->
+                    </div>
+                </section>
+
+                <!-- 4. WEAPONS ARSENAL DATABASE VIEW -->
+                <section id="view-assets" class="dashboard-view">
+                    <div class="view-header">
+                        <h2><i class="fa-solid fa-jet-fighter text-cyan"></i> TACTICAL ARSENAL DATABASE</h2>
+                        <p class="text-muted">Master catalogue of 500+ authentic combat weapons, armor, fleets, and strategic ballistic systems.</p>
+                    </div>
+
+                    <div class="search-filtering-bar">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="asset-search-input" placeholder="Search weapons database by name, role, country (e.g. Rafale, Patriot)...">
+                        </div>
+                        <div class="filter-tabs" id="asset-category-tabs">
+                            <button class="filter-tab active" data-category="all">ALL SECTORS</button>
+                            <button class="filter-tab" data-category="army"><i class="fa-solid fa-person-military-rifle"></i> ARMY</button>
+                            <button class="filter-tab" data-category="airforce"><i class="fa-solid fa-plane-up"></i> AIR FORCE</button>
+                            <button class="filter-tab" data-category="navy"><i class="fa-solid fa-ship"></i> NAVY</button>
+                            <button class="filter-tab" data-category="strategic"><i class="fa-solid fa-radiation"></i> STRATEGIC</button>
+                        </div>
+                        <button class="action-btn text-orange" id="trigger-asset-compare-btn">
+                            <i class="fa-solid fa-scale-balanced"></i> COMPARE SYSTEMS (<span id="compare-assets-count">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- Compare Tray (Floating status bar when weapons selected) -->
+                    <div id="compare-assets-tray" class="hidden">
+                        <span class="tray-label"><i class="fa-solid fa-circle-nodes text-orange animate-pulse"></i> SIMULTANEOUS COMPARISON PLATFORM</span>
+                        <div class="tray-items" id="compare-assets-tray-items">
+                            <!-- Populated with mini weapon slots -->
+                        </div>
+                        <div class="tray-actions">
+                            <button class="btn btn-secondary btn-sm" id="clear-compare-assets-btn">CLEAR</button>
+                            <button class="btn btn-primary btn-sm" id="execute-assets-compare-btn">COMPARE ARSENAL</button>
+                        </div>
+                    </div>
+
+                    <!-- Master Weapon Grid -->
+                    <div class="weapons-grid" id="assets-grid-container">
+                        <!-- Populated programmatically -->
+                    </div>
+                </section>
+
+                <!-- 5. WEAPON DETAIL MODAL (Overlay Blueprint Report) -->
+                <div id="weapon-detail-overlay" class="hidden">
+                    <header class="detail-overlay-header">
+                        <div class="detail-title-block">
+                            <div class="detail-category font-mono text-cyan" id="detail-category">AIR FORCE // FIGHTER JET</div>
+                            <h1 id="detail-name">LOCKHEED MARTIN F-35 LIGHTNING II</h1>
+                        </div>
+                        <button id="close-detail-overlay-btn" class="telemetry-btn text-glow text-red">
+                            <i class="fa-solid fa-circle-xmark"></i> CLOSE INTEL REPORT
+                        </button>
+                    </header>
+
+                    <div class="detail-overlay-body">
+                        <div class="detail-grid-3">
+                            <!-- Left Column: 3D Hologram Canvas Viewer -->
+                            <div class="hologram-viewer-panel">
+                                <div class="hud-corner top-left"></div>
+                                <div class="hud-corner top-right"></div>
+                                <div class="hud-corner bottom-left"></div>
+                                <div class="hud-corner bottom-right"></div>
+                                
+                                <div class="hologram-hud-indicators font-mono text-cyan">
+                                    <div>MODEL STATE: <span class="text-glow text-green">STABLE HOLO</span></div>
+                                    <div>DIAGNOSTICS: <span class="text-glow text-green">100% OK</span></div>
+                                    <div>REFRESH: 60Hz</div>
+                                </div>
+                                <!-- Canvas Target -->
+                                <div id="canvas3d-hologram"></div>
+                                
+                                <!-- Mini controls -->
+                                <div class="hologram-viewer-controls">
+                                    <button id="holo-rotate-btn" class="btn btn-sm btn-outline active"><i class="fa-solid fa-arrows-spin"></i> ROTATE</button>
+                                    <button id="holo-wireframe-btn" class="btn btn-sm btn-outline"><i class="fa-solid fa-grid-5"></i> SOLID / WIRE</button>
+                                </div>
+                            </div>
+
+                            <!-- Center Column: Technical Specifications & Radar score compare -->
+                            <div class="glass-panel specs-panel overflow-y">
+                                <div class="panel-header"><i class="fa-solid fa-microchip text-green"></i> TECHNICAL DIAGNOSTIC METRICS</div>
+                                <div class="panel-body font-mono">
+                                    <table class="specs-table small" id="detail-specs-table">
+                                        <!-- Dynamically populated -->
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Timeline & Combat History, Knowledge Graph (Operators, Competitors, Manufacturer) -->
+                            <div class="glass-panel history-panel overflow-y">
+                                <div class="panel-header"><i class="fa-solid fa-folder-open text-orange"></i> KNOWLEDGE GRAPH & HISTORY</div>
+                                <div class="panel-body">
+                                    <div class="relation-graph font-mono mb-4" id="detail-relation-graph">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                    
+                                    <div class="separator"></div>
+
+                                    <h4 class="text-cyan font-mono small mb-2">COMBAT HISTORICAL FOOTPRINT</h4>
+                                    <div class="combat-history-content font-mono small text-muted mb-4" id="detail-combat-history">
+                                        <!-- Dynamically populated -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. DEFENSE INDUSTRIES VIEW -->
+                <section id="view-manufacturers" class="dashboard-view">
+                    <div class="view-header">
+                        <h2><i class="fa-solid fa-industry text-cyan"></i> GLOBAL DEFENSE CONTRACTORS</h2>
+                        <p class="text-muted">Corporate profiles, annual revenues, R&D innovations, and product directories of global military suppliers.</p>
+                    </div>
+                    
+                    <div class="contractors-grid" id="manufacturers-grid-container">
+                        <!-- Populated programmatically -->
+                    </div>
+                </section>
+
+                <!-- 7. DEFENSE INDUSTRY INDIVIDUAL PROFILE VIEW -->
+                <section id="view-manufacturer-profile" class="dashboard-view">
+                    <div id="manufacturer-profile-root">
+                        <!-- Dynamically loaded -->
+                    </div>
+                </section>
+
+                <!-- 8. GLOBAL RANKINGS (LEADERBOARDS) VIEW -->
+                <section id="view-rankings" class="dashboard-view">
+                    <div class="view-header">
+                        <h2><i class="fa-solid fa-ranking-star text-cyan"></i> GLOBAL MILITARY RANKINGS</h2>
+                        <p class="text-muted">Interactive leaderboards. Compare national capabilities across key military strength markers.</p>
+                    </div>
+
+                    <div class="rankings-layout-grid">
+                        <div class="rankings-selector-box glass-panel p-3">
+                            <label class="small font-mono text-muted mb-2 block">SELECT RANKING PARAMETER:</label>
+                            <select id="rankings-metric-select" class="hud-select-control font-mono">
+                                <option value="firepower">Defense Capability Index</option>
+                                <option value="budget">Defense Budget (Spending)</option>
+                                <option value="personnel">Active Standing Forces</option>
+                                <option value="airpower">Air Power (Aircraft Inventory)</option>
+                                <option value="navalpower">Naval Power (Fleet Capacity)</option>
+                                <option value="strategic">Strategic Rocket Capabilities</option>
+                                <option value="nuclear">Nuclear Weapon Stockpiles</option>
+                                <option value="industrial">Industrial Capacity Rating</option>
+                            </select>
+                        </div>
+                        <div class="rankings-table-wrapper glass-panel">
+                            <table class="compare-table font-mono" id="rankings-table">
+                                <thead>
+                                    <tr>
+                                        <th>RANK</th>
+                                        <th>COUNTRY</th>
+                                        <th>VALUATION INDEX</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rankings-table-body">
+                                    <!-- Populated programmatically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. GLOBAL COMPARISON CENTER VIEW -->
+                <section id="view-comparisons" class="dashboard-view">
+                    <div class="view-header">
+                        <h2><i class="fa-solid fa-scale-balanced text-cyan"></i> GLOBAL COMPARISON CENTER</h2>
+                        <p class="text-muted">Compare side-by-side: Countries, Assets, or Manufacturers. Select up to 4 entities.</p>
+                    </div>
+
+                    <div class="comparison-center-wrapper">
+                        <!-- Category Switcher -->
+                        <div class="compare-type-menu font-mono mb-4">
+                            <button class="compare-type-btn active" data-compare-type="country">COUNTRY VS COUNTRY</button>
+                            <button class="compare-type-btn" data-compare-type="asset">ASSET VS ASSET</button>
+                            <button class="compare-type-btn" data-compare-type="manufacturer">MANUFACTURER VS MANUFACTURER</button>
+                        </div>
+
+                        <!-- Selector controls -->
+                        <div class="compare-selectors-box glass-panel p-3 mb-4">
+                            <div class="flex-row" id="compare-selection-inputs">
+                                <!-- Inputs loaded dynamically depending on category type -->
+                            </div>
+                            <div class="flex-row justify-end mt-3">
+                                <button class="btn btn-primary" id="trigger-run-comparison">RUN ANALYSIS</button>
+                            </div>
+                        </div>
+
+                        <!-- Outputs Results -->
+                        <div class="comparison-results-panel glass-panel p-4 hidden" id="compare-results-root">
+                            <div class="comparison-grid-layout">
+                                <div class="compare-table-wrapper">
+                                    <table class="compare-table font-mono" id="comparison-center-table">
+                                        <!-- Specs Table -->
+                                    </table>
+                                </div>
+                                <div class="compare-chart-wrapper flex-col">
+                                    <div class="compare-chart-container">
+                                        <canvas id="comparisonCenterChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. INSTALLATIONS LOCATION VIEW -->
+                <section id="view-installations" class="dashboard-view">
+                    <div class="view-header">
+                        <h2><i class="fa-solid fa-location-crosshairs text-cyan"></i> MILITARY INSTALLATIONS</h2>
+                        <p class="text-muted">Plotting strategic airbases, naval ports, silos ranges, spaceports, and command installations globally.</p>
+                    </div>
+
+                    <div class="installations-layout-grid">
+                        <div class="glass-panel p-3">
+                            <div class="installations-filter font-mono mb-3">
+                                <label class="small text-muted block mb-1">FILTER INSTALLATIONS:</label>
+                                <select id="bases-filter-select" class="hud-select-control">
+                                    <option value="all">ALL INSTALLATIONS</option>
+                                    <option value="airforce">Airforce Bases</option>
+                                    <option value="naval">Naval Ports & Yards</option>
+                                    <option value="strategic">Strategic Silo Fields</option>
+                                    <option value="spaceport">Space Launch Centers</option>
+                                    <option value="command">Joint Command Centers</option>
+                                </select>
+                            </div>
+                            <div class="bases-scroller" id="bases-scroller-container">
+                                <!-- Populated programmatically -->
+                            </div>
+                        </div>
+                        <div class="installations-map-wrapper">
+                            <!-- Floating status map frame showing coordinate details -->
+                            <div class="installations-telemetry font-mono small text-glow text-cyan">GRID SCANNING NODES ACTIVE</div>
+                            <div id="installations-map-container">
+                                <!-- Draw 2D canvas segment showing focused bases -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. ABOUT PLATFORM VIEW -->
+                <section id="view-about" class="dashboard-view">
+                    <div class="view-header">
+                        <h2><i class="fa-solid fa-circle-info text-cyan"></i> ABOUT DEFENCE ARSENAL</h2>
+                        <p class="text-muted">Mission statement, methodology details, and intelligence sources.</p>
+                    </div>
+                    
+                    <div class="about-content-panel glass-panel p-4 font-mono text-muted">
+                        <h3>DEFENCE ARSENAL</h3>
+                        <p class="text-glow text-cyan mb-3">Global Military Intelligence & Reference Database</p>
+                        
+                        <p class="mb-3">Defence Arsenal functions as an integrated global military situation room. By plotting administrative geographic shapes and base vector targets alongside equipment inventories, the application serves as a standard reference tool for national force capacities.</p>
+                        
+                        <h4 class="text-cyan small mt-4 mb-2">INTELLIGENCE METHODOLOGY</h4>
+                        <p class="mb-3">Inventories counts, budget allocations, timeline markers, and strategic capability scores are compiled from published registries including:
+                        <br>- Stockholm International Peace Research Institute (SIPRI) Yearbook.
+                        <br>- International Institute for Strategic Studies (IISS) Military Balance reports.
+                        <br>- Published reports from respective national ministries of defense.</p>
+                        
+                        <div class="separator"></div>
+                        <p class="small">System software release: V1.0-STABLE. Created with GPU-accelerated Three.js, GSAP, and HTML5 Canvas boundary rendering engines.</p>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- BREAKING Ticker Bar at bottom -->
+        <footer id="bottom-ticker">
+            <span class="ticker-header font-mono"><i class="fa-solid fa-rss text-red"></i> DEFENSE INTEL TICKER</span>
+            <div class="ticker-content font-mono" id="live-bottom-ticker-content">
+                <!-- Ticker list populating programmatically -->
+            </div>
+            <div class="sys-health font-mono text-cyan" style="text-align: right;">
+                <div>DATABASE STATUS: ONLINE</div>
+                <div id="sys-last-update" style="font-size: 9px; opacity: 0.8; margin-top: 1px;">LAST UPDATED: June 2026</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- CDN Libraries: Three.js, OrbitControls, GSAP, Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Application Code Files -->
+    <script src="js/liveData.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/map2d.js"></script>
+    <script src="js/hologram-viewer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+    "nato": ["USA", "GBR", "FRA", "DEU", "ITA", "CAN", "ESP", "POL", "GRC", "TUR", "NLD", "BEL", "DNK", "NOR", "SWE", "FIN", "PRT", "ROU", "HUN", "CZE", "BGR", "SVK", "HRV", "ALB", "LTU", "LVA", "EST", "SVN", "MNE", "MKD", "ISL", "LUX"],
+    "brics": ["CHN", "RUS", "IND", "BRA", "ZAF", "EGY", "ETH", "IRN", "ARE"],
+    "csto": ["RUS", "BLR", "KAZ", "KGZ", "TJK"],
+    "quad": ["USA", "IND", "JPN", "AUS"],
+    "aukus": ["USA", "GBR", "AUS"],
+    "asean": ["IDN", "MYS", "PHL", "SGP", "THA", "VNM", "MMR", "KHM", "LAO", "BRN"]
+}
